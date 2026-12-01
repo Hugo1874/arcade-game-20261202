@@ -1,0 +1,39 @@
+/* Bloomguard — page chrome. Centres the cabinet on a dark backdrop and
+   sizes the canvas to the window without distorting it. All of the game's
+   own drawing happens on the canvas itself. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #02101d;
+  color: #cfeeff;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#cabinet {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#game {
+  width: min(1280px, 100vw);
+  height: auto;
+  aspect-ratio: 1280 / 663;
+  display: block;
+  background: #04182b;
+  border: 2px solid rgba(110, 231, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 0 42px rgba(56, 200, 238, 0.25);
+  cursor: crosshair;
+}
+
+#hint {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(207, 238, 255, 0.6);
+}
