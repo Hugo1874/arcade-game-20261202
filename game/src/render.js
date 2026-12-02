@@ -23,6 +23,22 @@ for (let i = 0; i < 90; i++) {
 
 const FONT = '"Trebuchet MS", Verdana, sans-serif';
 
+// A filled disc: the one canvas call every round shape here repeats.
+function disc(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// A disc filled with a radial gradient: the glow halo every lit shape uses.
+// `stops` is [[offset, colour], ...]; the gradient fades from the centre.
+function glowDisc(ctx, x, y, r, stops) {
+  const grad = ctx.createRadialGradient(x, y, 2, x, y, r);
+  for (const [offset, colour] of stops) grad.addColorStop(offset, colour);
+  ctx.fillStyle = grad;
+  disc(ctx, x, y, r);
+}
+
 export function drawWorld(ctx, world, input) {
   const t = world.time;
   drawSea(ctx, t);
@@ -113,14 +129,7 @@ function drawBloom(ctx, t) {
     ctx.fill();
     ctx.restore();
   }
-  const core = ctx.createRadialGradient(0, 0, 2, 0, 0, 30);
-  core.addColorStop(0, '#fff3b0');
-  core.addColorStop(0.5, '#ffb347');
-  core.addColorStop(1, 'rgba(255,140,80,0)');
-  ctx.fillStyle = core;
-  ctx.beginPath();
-  ctx.arc(0, 0, 30, 0, Math.PI * 2);
-  ctx.fill();
+  glowDisc(ctx, 0, 0, 30, [[0, '#fff3b0'], [0.5, '#ffb347'], [1, 'rgba(255,140,80,0)']]);
   ctx.restore();
 }
 
@@ -129,9 +138,7 @@ function drawPlayer(ctx, p, t) {
   for (const tr of p.trail) {
     ctx.globalAlpha = tr.life * 1.4;
     ctx.fillStyle = '#6be7ff';
-    ctx.beginPath();
-    ctx.arc(tr.x, tr.y, 7, 0, Math.PI * 2);
-    ctx.fill();
+    disc(ctx, tr.x, tr.y, 7);
   }
   ctx.globalAlpha = 1;
 
@@ -141,13 +148,7 @@ function drawPlayer(ctx, p, t) {
   if (blink) ctx.globalAlpha = 0.35;
 
   // Glow halo.
-  const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 34);
-  halo.addColorStop(0, 'rgba(140,240,255,0.55)');
-  halo.addColorStop(1, 'rgba(140,240,255,0)');
-  ctx.fillStyle = halo;
-  ctx.beginPath();
-  ctx.arc(0, 0, 34, 0, Math.PI * 2);
-  ctx.fill();
+  glowDisc(ctx, 0, 0, 34, [[0, 'rgba(140,240,255,0.55)'], [1, 'rgba(140,240,255,0)']]);
 
   // The wisp: a lantern teardrop with a bright core, nose toward the aim.
   ctx.rotate(p.aim + Math.PI / 2);
@@ -159,9 +160,7 @@ function drawPlayer(ctx, p, t) {
   ctx.quadraticCurveTo(-11, 2, 0, -16);
   ctx.fill();
   ctx.fillStyle = '#38c8ee';
-  ctx.beginPath();
-  ctx.arc(0, 1, 5.5, 0, Math.PI * 2);
-  ctx.fill();
+  disc(ctx, 0, 1, 5.5);
   ctx.restore();
 
   if (p.shield > 0) {
@@ -245,9 +244,7 @@ function drawEnemy(ctx, e, t) {
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#5e3d10';
-    ctx.beginPath();
-    ctx.arc(0, 0, e.radius * 0.5, 0, Math.PI * 2);
-    ctx.fill();
+    disc(ctx, 0, 0, e.radius * 0.5);
   } else if (e.kind === 'leviathan') {
     // The leviathan: a great ray with beating wings and a crown of eyes.
     const flap = Math.sin(t * 2.2 + e.phase) * 0.16;
@@ -261,24 +258,16 @@ function drawEnemy(ctx, e, t) {
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.fillStyle = style.eye;
-    for (const [ex, ey] of [[-20, -8], [0, -18], [20, -8]]) {
-      ctx.beginPath();
-      ctx.arc(ex, ey, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    for (const [ex, ey] of [[-20, -8], [0, -18], [20, -8]]) disc(ctx, ex, ey, 5);
   }
   ctx.restore();
 
   // The watching eye (jellies and minis share the shape).
   if (e.kind === 'drifter' || e.kind === 'splitter' || e.kind === 'mini') {
     ctx.fillStyle = ENEMY_STYLE[e.kind].eye;
-    ctx.beginPath();
-    ctx.arc(e.x, e.y - 2, e.radius * 0.28, 0, Math.PI * 2);
-    ctx.fill();
+    disc(ctx, e.x, e.y - 2, e.radius * 0.28);
     ctx.fillStyle = '#062a44';
-    ctx.beginPath();
-    ctx.arc(e.x, e.y - 2, e.radius * 0.14, 0, Math.PI * 2);
-    ctx.fill();
+    disc(ctx, e.x, e.y - 2, e.radius * 0.14);
   }
 
   // Damage bar for the tough kinds.
@@ -296,9 +285,7 @@ function drawBullet(ctx, b) {
   ctx.shadowColor = '#aef3ff';
   ctx.shadowBlur = 10;
   ctx.fillStyle = '#eafcff';
-  ctx.beginPath();
-  ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-  ctx.fill();
+  disc(ctx, b.x, b.y, b.radius);
   ctx.restore();
 }
 
@@ -348,9 +335,7 @@ function drawPickup(ctx, pk, t) {
 function drawParticle(ctx, pt) {
   ctx.globalAlpha = Math.max(0, pt.life / pt.max);
   ctx.fillStyle = pt.colour;
-  ctx.beginPath();
-  ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-  ctx.fill();
+  disc(ctx, pt.x, pt.y, pt.size);
   ctx.globalAlpha = 1;
 }
 
