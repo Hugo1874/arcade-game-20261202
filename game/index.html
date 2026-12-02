@@ -7,9 +7,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="cabinet">
-  <canvas id="game" width="1280" height="663"></canvas>
-  <p id="hint">WASD / arrows to swim · mouse to aim · hold click to fire · SHIFT to dash · M to mute</p>
+<main class="cabinet">
+  <header class="cabinet-head">
+    <h1>BLOOMGUARD</h1>
+    <p class="subtitle">Reef of the Last Light</p>
+  </header>
+  <div class="screen">
+    <canvas id="game" width="960" height="640"></canvas>
+  </div>
+  <footer class="cabinet-foot">
+    <span><b>WASD / arrows</b> swim</span>
+    <span><b>Mouse</b> aim</span>
+    <span><b>Click / Space</b> fire</span>
+    <span><b>Shift / right-click</b> dash</span>
+    <span><b>Enter</b> start</span>
+    <span><b>M</b> mute</span>
+  </footer>
 </main>
 <script type="module" src="src/main.js"></script>
 </body>

@@ -34,7 +34,7 @@ drawn and all sound synthesised by its own code.
 - **WASD / arrow keys** — swim
 - **Mouse** — aim; **hold left button** (or Space) — fire
 - **SHIFT / right-click** — dash
-- **M** — mute · **Enter** — start / restart
+- **M** — mute · **P** — pause · **Enter** — start / restart
 
 ## Layout
 
@@ -43,12 +43,10 @@ drawn and all sound synthesised by its own code.
   the vendored library.
 - `vendor/makefun-game.ts` — the kit's dossier library, unchanged.
 - `game/` — the playable game: `index.html`, `style.css`, and one module
-  per job under `src/` (`config` tuning, `random` seeded RNG, `input`,
-  `audio` synth, `state` game state and run lifecycle, `enemies` spawn
-  and movement, `bullets` projectiles, `world` simulation, `render`,
-  `shots` screenshot scenes, `main` wiring).
+  per job under `src/` (`tuning`, `rng`, `controls`, `sound`, `foes`,
+  `projectiles`, `simulation`, `drawing`, `scenes`, `main`).
 - `screenshots/` — four real renders of the game (title, wave 4 fight,
-  the wave 5 Leviathan, game over), staged by `game/src/shots.js` and
+  the wave 5 Leviathan, game over), staged by `game/src/scenes.js` and
   captured in headless Chrome.
 - `serve.ts` — a tiny local static server for play-testing
   (`node serve.ts`, then open http://localhost:8080).
