@@ -50,6 +50,10 @@ export function stepFoe(foe, dt, game) {
     }
     case 'mini': {
       foe.y += foe.speed * dt;
+      // Splitter-spawned minis carry a sideways kick (vx set at birth);
+      // apply it and let it decay, so the burst really scatters.
+      foe.x += foe.vx * dt;
+      foe.vx *= Math.max(0, 1 - 2.5 * dt);
       foe.x += Math.sin(foe.age * k.weaveFreq + foe.phase) * k.weave * dt;
       break;
     }
